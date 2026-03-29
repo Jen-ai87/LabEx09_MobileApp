@@ -1,0 +1,110 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="22758" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="nav-01-001">
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="22684"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <scenes>
+        <scene sceneID="scn-01-nav">
+            <objects>
+                <navigationController id="nav-01-001" sceneMemberID="viewController">
+                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="nav-bar-001">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
+                        <autoresizingMask key="autoresizingMask"/>
+                    </navigationBar>
+                    <connections>
+                        <segue destination="add-vc-001" kind="relationship" relationship="rootViewController" id="seg-root-001"/>
+                    </connections>
+                </navigationController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="plh-nav-001" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="0" y="0"/>
+        </scene>
+        <scene sceneID="scn-02-add">
+            <objects>
+                <viewController id="add-vc-001" customClass="AddTaskViewController" customModule="LabEx09_MobileApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <navigationItem key="navigationItem" title="Add Task" id="nav-item-001"/>
+                    <view key="view" contentMode="scaleToFill" id="add-view-001">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <subviews>
+                            <textField opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="left" contentVerticalAlignment="center" placeholder="Enter task name" borderStyle="roundedRect" translatesAutoresizingMaskIntoConstraints="NO" id="txt-field-001">
+                                <rect key="frame" x="20" y="100" width="335" height="44"/>
+                            </textField>
+                            <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" translatesAutoresizingMaskIntoConstraints="NO" id="btn-save-001">
+                                <rect key="frame" x="128" y="164" width="120" height="44"/>
+                                <state key="normal" title="Save Task"/>
+                                <connections>
+                                    <action selector="saveAndNavigate:" destination="add-vc-001" eventType="touchUpInside" id="act-save-001"/>
+                                </connections>
+                            </button>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="safe-area-add"/>
+                        <constraints>
+                            <constraint firstItem="txt-field-001" firstAttribute="leading" secondItem="add-view-001" secondAttribute="leading" constant="20" id="con-txt-lead"/>
+                            <constraint firstItem="add-view-001" firstAttribute="trailing" secondItem="txt-field-001" secondAttribute="trailing" constant="20" id="con-txt-trail"/>
+                            <constraint firstItem="txt-field-001" firstAttribute="top" secondItem="safe-area-add" secondAttribute="top" constant="20" id="con-txt-top"/>
+                            <constraint firstItem="txt-field-001" firstAttribute="height" constant="44" id="con-txt-h"/>
+                            <constraint firstItem="btn-save-001" firstAttribute="top" secondItem="txt-field-001" secondAttribute="bottom" constant="20" id="con-btn-top"/>
+                            <constraint firstItem="btn-save-001" firstAttribute="centerX" secondItem="add-view-001" secondAttribute="centerX" id="con-btn-cx"/>
+                            <constraint firstItem="btn-save-001" firstAttribute="width" constant="120" id="con-btn-w"/>
+                            <constraint firstItem="btn-save-001" firstAttribute="height" constant="44" id="con-btn-h"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="taskNameTextField" destination="txt-field-001" id="out-txt-001"/>
+                        <segue destination="list-vc-001" kind="show" identifier="showTaskList" id="seg-show-001"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="plh-add-001" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="500" y="0"/>
+        </scene>
+        <scene sceneID="scn-03-list">
+            <objects>
+                <viewController id="list-vc-001" customClass="TaskListViewController" customModule="LabEx09_MobileApp" customModuleProvider="target" sceneMemberID="viewController">
+                    <navigationItem key="navigationItem" title="Tasks" id="nav-item-002"/>
+                    <view key="view" contentMode="scaleToFill" id="list-view-001">
+                        <rect key="frame" x="0.0" y="0.0" width="375" height="667"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <subviews>
+                            <tableView clipsSubviews="YES" contentMode="scaleToFill" alwaysBounceVertical="YES" dataMode="prototypes" style="plain" separatorStyle="default" rowHeight="-1" estimatedRowHeight="-1" translatesAutoresizingMaskIntoConstraints="NO" id="tbl-view-001">
+                                <rect key="frame" x="0" y="0" width="375" height="667"/>
+                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                                <prototypes>
+                                    <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" selectionStyle="default" hidesAccessoryWhenEditing="NO" indentationLevel="1" indentationWidth="10" style="IBUITableViewCellStyleDefault" id="cell-001" reuseIdentifier="TaskCell">
+                                        <rect key="frame" x="0" y="0" width="375" height="44"/>
+                                        <autoresizingMask key="autoresizingMask"/>
+                                        <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="cell-001" id="cell-cv-001">
+                                            <rect key="frame" x="0.0" y="0.0" width="375" height="44"/>
+                                            <autoresizingMask key="autoresizingMask"/>
+                                        </tableViewCellContentView>
+                                    </tableViewCell>
+                                </prototypes>
+                                <connections>
+                                    <outlet property="dataSource" destination="list-vc-001" id="out-ds-001"/>
+                                    <outlet property="delegate" destination="list-vc-001" id="out-del-001"/>
+                                </connections>
+                            </tableView>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="safe-area-list"/>
+                        <constraints>
+                            <constraint firstItem="tbl-view-001" firstAttribute="leading" secondItem="list-view-001" secondAttribute="leading" id="con-tbl-lead"/>
+                            <constraint firstItem="list-view-001" firstAttribute="trailing" secondItem="tbl-view-001" secondAttribute="trailing" id="con-tbl-trail"/>
+                            <constraint firstItem="tbl-view-001" firstAttribute="top" secondItem="list-view-001" secondAttribute="top" id="con-tbl-top"/>
+                            <constraint firstItem="list-view-001" firstAttribute="bottom" secondItem="tbl-view-001" secondAttribute="bottom" id="con-tbl-bot"/>
+                        </constraints>
+                    </view>
+                    <connections>
+                        <outlet property="tableView" destination="tbl-view-001" id="out-tbl-001"/>
+                    </connections>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="plh-list-001" userLabel="First Responder" sceneMemberID="firstResponder"/>
+            </objects>
+            <point key="canvasLocation" x="1000" y="0"/>
+        </scene>
+    </scenes>
+</document>
